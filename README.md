@@ -1,44 +1,94 @@
-# TMS - Triage Management System
+<div align="center">
+  <h1>🏥 TMS – Triage Management System</h1>
+  <p>
+    Sistema software gestionale desktop per l'ottimizzazione dei flussi di pronto soccorso: dall'accettazione e triage fino alla visita medica e refertazione.
+    <br />
+    <br />
+    <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21">
+    <img src="https://img.shields.io/badge/JavaFX-21-FF0000?style=for-the-badge&logo=java&logoColor=white" alt="JavaFX 21">
+    <img src="https://img.shields.io/badge/SQLite-JDBC-07405E?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+    <img src="https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white" alt="Maven">
+    <img src="https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white" alt="JUnit 5">
+  </p>
+</div>
 
-**TMS** è un sistema software gestionale progettato per ottimizzare il flusso di lavoro all'interno di un reparto di pronto soccorso. Il sistema gestisce l'intero ciclo di vita del paziente, dall'accettazione (Triage) alla visita medica, fino alla refertazione, utilizzando un'architettura **MVC (Model-View-Controller)**.
+---
 
-Progetto universitario realizzato per il corso di Ingegneria del Software da
-* **Riccardo Accatino 20054233**
-* **Francesco Dappiano 20055270** 
-* **Angie Albitres 20054397** 
+## 🧐 Di cosa si tratta?
 
-## 🚀 Caratteristiche Principali
+**TMS (Triage Management System)** è un gestionale ospedaliero progettato per digitalizzare e coordinare l'intero ciclo di vita del paziente all'interno di un reparto di pronto soccorso, gestendo tre profili utente distinti (**Segreteria**, **Medici** e **Pazienti**).
 
-* **Gestione Utenti:** Ruoli distinti per Segretari, Dottori e Pazienti.
-* **Triage Digitale:** Assegnazione di codici colore e priorità ai ticket.
-* **Gestione Code e Reparti:** Smistamento automatico verso i reparti competenti (Cardiologia, Ortopedia, ecc.).
-* **Calendario Visite:** Pianificazione delle visite mediche.
-* **Refertazione:** Creazione e archiviazione dei referti post-visita.
-* **Persistenza Dati:** Database SQLite integrato e portabile.
+Le funzionalità principali includono:
+- **Accettazione & Triage Digitale:** Creazione ticket e assegnazione di codici colore e priorità clinica.
+- **Gestione Code e Smistamento Reparti:** Instradamento automatico verso i reparti competenti (Cardiologia, Ortopedia, Chirurgia Generale, Medicina Interna, Neurologia).
+- **Calendario e Prenotazione Visite:** Pianificazione degli appuntamenti in base ai turni del personale medico.
+- **Refertazione & Storico Clinico:** Emissione, archiviazione e consultazione dei referti post-visita.
+- **Persistenza Locale:** Database relazionale **SQLite** con inizializzazione e popolamento automatico al primo avvio.
 
-## 🛠 Tecnologia e Requisiti
+---
 
-Il progetto è basato su **Java 21** e utilizza **Maven** per la gestione delle dipendenze.
+## 🏗️ Architettura, Testing e Documentazione
 
-* **Linguaggio:** Java JDK 21
-* **Interfaccia Grafica (GUI):** JavaFX 21
-* **Database:** SQLite (con driver JDBC)
-* **Build Tool:** Maven
-* **Librerie di Test:** JUnit 5
+Il progetto è strutturato seguendo il pattern architetturale **MVC (Model-View-Controller)** abbinato al pattern **DAO (Data Access Object)** per isolare la logica di persistenza JDBC:
 
-## ⚙️ Installazione e Configurazione
+- **Separazione delle responsabilità:** Viste dichiarative in **FXML** (`gui.vista`), controller dedicati alla UI (`controller`), servizi di dominio (`model`) e layer di accesso ai dati (`model/dao`).
+- **Gestione granulare degli errori:** 8 classi di eccezioni personalizzate (`model.exception`) per validare ogni entità di dominio (Ticket, Paziente, Dottore, Visita, Referto, Reparto, Segretario, Utente).
+- **Affidabilità verificata:** Suite di **14 classi di test automatici** sviluppate con **JUnit 5** (`model.test`) a copertura dei servizi applicativi e della logica di business.
+- **Documentazione tecnica completa:** L'intero ciclo di vita del software è documentato nella root della repository:
+  - 📄 [Documento di Visione](./TMS_-_Triage_Management_System_Documento_di_Visione.pdf)
+  - 📄 [Analisi dei Requisiti](./TMS_-_Triage_Management_System_Requisiti.pdf)
+  - 📄 [Documento di Progettazione](./TMS_-_Triage_Management_System_Documento_di_Progettazione.pdf)
+  - 📄 [Documento di Implementazione](./TMS_-_Triage_Management_System_Documento_di_implementazione.pdf)
 
-1.  **Clonare il repository** o estrarre l'archivio del progetto.
-2.  Aprire il progetto con un IDE (IntelliJ IDEA raccomandato o Eclipse).
-3.  Assicurarsi che l'SDK del progetto sia impostato su **Java 21**.
-4.  Ricaricare le dipendenze Maven (Reload Project) per scaricare le librerie necessarie (JavaFX, SQLite, JUnit).
+---
 
-## ▶️ Come Avviare l'Applicazione
+## 📂 Struttura del Progetto
 
-L'applicazione dispone di un punto di ingresso principale creato appositamente per evitare problemi di caricamento dei moduli JavaFX. Per avviarla correttamente:
+```text
+tms-triage-management-system/
+├── 📄 TMS_-_Triage_Management_System_Documento_di_Visione.pdf
+├── 📄 TMS_-_Triage_Management_System_Requisiti.pdf
+├── 📄 TMS_-_Triage_Management_System_Documento_di_Progettazione.pdf
+├── 📄 TMS_-_Triage_Management_System_Documento_di_implementazione.pdf
+└── 📁 TMS/
+    ├── 📄 pom.xml                    # Configurazione Maven e dipendenze (JavaFX, SQLite, JUnit 5)
+    └── 📁 src/
+        ├── 📁 main/
+        │   └── 📄 Main.java          # Entry point principale dell'applicazione
+        ├── 📁 gui.vista/             # GuiMain.java e interfacce FXML (Accettazione, Triage, Dottore, ecc.)
+        ├── 📁 controller/            # Controller MVC (Login, Menu, Prenotazione, Triage)
+        ├── 📁 model/
+        │   ├── 📁 dao/               # Data Access Objects (TicketDao, PazienteDao, DottoreDao, VisitaDao, ...)
+        │   ├── 📁 pojo/              # Entità di dominio (Ticket, Paziente, Dottore, Referto, Reparto, ...)
+        │   └── 📄 *Service.java      # Logica di business (LoginService, CalendarioService, PrenotazioneVisitaService)
+        ├── 📁 model.exception/       # Eccezioni custom di dominio
+        ├── 📁 model.test/            # Suite di test automatici JUnit 5 (14 classi di test)
+        └── 📁 dbManager/             # Connessione SQLite (db.java) e seed iniziale (dbPopolate.java)
+```
 
-1.  Navigare nel package `src/main`.
-2.  Eseguire la classe **`Main.java`** (non `GuiMain`).
+---
+
+## ⚙️ Installazione, Test e Avvio
+
+### Prerequisiti
+- **Java JDK 21**
+- **Apache Maven** (o IDE con supporto Maven integrato come IntelliJ IDEA / Eclipse)
+
+### 1. Clona la repository
+```bash
+git clone https://github.com/angie-albi/tms-triage-management-system.git
+cd tms-triage-management-system/TMS
+```
+
+### 2. Esegui la suite di test (JUnit 5)
+Dalla directory `TMS/` (dove risiede il file `pom.xml`), puoi verificare il corretto funzionamento dei test automatici con:
+```bash
+mvn test
+```
+
+### 3. Avvia l'applicazione da IDE
+1. Apri la cartella `TMS` come progetto Maven nel tuo IDE (IntelliJ IDEA consigliato) verificando che l'SDK sia impostato su **Java 21**.
+2. Esegui la classe wrapper **`src/main/Main.java`** (progettata per inizializzare correttamente il runtime JavaFX senza errori di caricamento moduli).
 
 ```java
 // Percorso: TMS/src/main/Main.java
@@ -49,74 +99,46 @@ public class Main {
 }
 ```
 
-> **Nota:** Al primo avvio, l'applicazione inizializzerà automaticamente il database locale `tms.db` creando tutte le tabelle necessarie.
+> **Nota:** Al primo avvio viene generato e popolato automaticamente il database locale `tms.db` tramite `dbManager/dbPopolate.java`.
 
-## 📦 Build ed Esportazione (.jar)
-
-Poiché il progetto utilizza Maven, è possibile generare il file eseguibile `.jar`.
-
-### Metodo 1: Tramite IDE (IntelliJ IDEA)
-1.  Aprire il pannello laterale "Maven".
-2.  Espandere il progetto > `Lifecycle`.
-3.  Fare doppio click su `clean` e successivamente su `package`.
-4.  Il file `.jar` verrà generato nella cartella `target/` all'interno del progetto.
-
-### Metodo 2: Tramite Terminale
-Aprire il terminale nella cartella radice del progetto (dove si trova il file `pom.xml`) ed eseguire:
-
+### 4. Build del pacchetto (`.jar`)
+Per compilare e generare il pacchetto nella cartella `TMS/target/`:
 ```bash
 mvn clean package
 ```
+*(Per l'esecuzione da riga di comando fuori dall'IDE, includere le librerie JavaFX nel `--module-path`).*
 
-*Nota per l'esecuzione del JAR:* Se si esegue il jar fuori dall'IDE, assicurarsi di avere le librerie JavaFX nel path o di configurare il plugin Maven Shade/Assembly per creare un "Fat Jar" che includa tutte le dipendenze.
+---
 
 ## 🔐 Credenziali di Accesso (Dati di Test)
 
-Il database viene popolato automaticamente con i seguenti dati di test.
+Il database viene pre-popolato con le seguenti utenze per testare tutti i flussi applicativi:
 
-### 1. Personale di Segreteria (Accettazione)
-Utilizzare questo account per gestire i ticket, l'accettazione e lo smistamento iniziale.
-
+### 1. Personale di Segreteria (Accettazione e Triage)
 | Ruolo | ID Utente (Login) | Nome |
-| :--- | :--- | :--- |
+| :--- | :---: | :--- |
 | **Segretario** | `100` | segretario |
 
 ### 2. Personale Medico (Dottori)
-Ogni dottore accede con il proprio ID ed è vincolato al proprio reparto e turno.
-
 | Reparto | ID Utente (Login) | Nome Dottore | Matricola | Turno |
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | :---: | :--- | :---: | :--- |
 | **Cardiologia** | `1` | Dr. Mario Rossi | DOC001 | Mattina |
 | **Ortopedia** | `2` | Dr. Luca Bianchi | DOC002 | Pomeriggio |
-| **Chirurgia Gen.**| `3` | Dr. Elena Verdi | DOC003 | Notte |
+| **Chirurgia Gen.** | `3` | Dr. Elena Verdi | DOC003 | Notte |
 | **Medicina Int.** | `4` | Dr. Gregory House | DOC004 | H24 |
-| **Neurologia** | `5` | Dr. Stephen Strange| DOC005 | Reperibile |
+| **Neurologia** | `5` | Dr. Stephen Strange | DOC005 | Reperibile |
 
-### 3. Pazienti
-Utenti registrati per testare le funzionalità lato paziente (es. storico visite).
-
+### 3. Pazienti (Consultazione Storico)
 | ID Utente | Nome | Codice Fiscale |
-| :--- | :--- | :--- |
-| `10` | Luigi Paziente | LGUPAZ95B15F205X |
-| `11` | Anna Neri | NNANRI50M70L219K |
+| :---: | :--- | :--- |
+| `10` | Luigi Paziente | `LGUPAZ95B15F205X` |
+| `11` | Anna Neri | `NNANRI50M70L219K` |
 
-## 📂 Struttura del Progetto
-
-Il codice sorgente segue rigorosamente il pattern MVC:
-
-* `src/main`: Entry point (Main wrapper).
-* `src/gui.vista`: File FXML e Controller grafici.
-* `src/controller`: Logica di coordinamento tra View e Model.
-* `src/model`: Logica di business e classi POJO.
-* `src/model/dao`: Accesso ai dati (Data Access Objects).
-* `src/dbManager`: Configurazione SQLite e script di popolamento (`dbPopolate.java`).
+---
 
 ## 👥 Autori
 
-* **Riccardo Accatino**
-* **Francesco Dappiano**
-* **Angie Albitres**
-
-----
-© 2026 TMS Project. All rights reserved.
-
+Progetto realizzato in team per il corso di **Ingegneria del Software** (Università del Piemonte Orientale):
+- **Riccardo Accatino**
+- **Francesco Dappiano**
+- **Angie Albitres**
